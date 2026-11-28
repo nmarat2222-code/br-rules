@@ -58,7 +58,7 @@ jobs:
                   web = new WebView(this);
                   web.getSettings().setJavaScriptEnabled(true);
                   web.getSettings().setDomStorageEnabled(true);
-                  w              web.setWebViewClient(new WebViewClient() {
+                  web.setWebViewClient(new WebViewClient() {
                   @Override
                   public void onPageFinished(WebView v, String url) {
                       v.evaluateJavascript("(function(){var n=0;var t=setInterval(function(){var f=document.querySelector('iframe[title], div[data-code] iframe, section iframe');if(f){f.style.cssText='position:fixed;top:0;left:0;width:100vw;height:100vh;border:0;z-index:2147483647';}if(++n>20)clearInterval(t);},500);})()", null);
