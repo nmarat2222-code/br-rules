@@ -58,7 +58,12 @@ jobs:
                   web = new WebView(this);
                   web.getSettings().setJavaScriptEnabled(true);
                   web.getSettings().setDomStorageEnabled(true);
-                  web.setWebViewClient(new WebViewClient());
+                  w              web.setWebViewClient(new WebViewClient() {
+                  @Override
+                  public void onPageFinished(WebView v, String url) {
+                      v.evaluateJavascript("(function(){var n=0;var t=setInterval(function(){var f=document.querySelector('iframe[title], div[data-code] iframe, section iframe');if(f){f.style.cssText='position:fixed;top:0;left:0;width:100vw;height:100vh;border:0;z-index:2147483647';}if(++n>20)clearInterval(t);},500);})()", null);
+                  }
+              });
                   setContentView(web);
                   web.loadUrl("https://sites.google.com/view/blackrussiarules/%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F-%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0");
               }
